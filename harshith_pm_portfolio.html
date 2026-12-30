@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harshith A R — Product Management Portfolio</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --navy: #0F172A;
+    --slate: #1E293B;
+    --forest: #1B4332;
+    --emerald: #2D6A4F;
+    --sage: #D8F3DC;
+    --mint: #F0F7F4;
+    --purple-dark: #311066;
+    --purple: #5F259F;
+    --purple-soft: #EDE9FE;
+    --purple-tint: #F5F3FF;
+    --amber: #D97706;
+    --crimson: #DC2626;
+    --ink: #111827;
+    --muted: #4B5563;
+    --border: #E5E7EB;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    color: var(--ink);
+    background: #F3F4F6;
+    line-height: 1.6;
+  }
+  .container { max-width: 1160px; margin: 0 auto; padding: 28px 20px 64px; }
+
+  /* Master Portfolio Header */
+  header.master-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 36px 34px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+  }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .master-hero .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #93C5FD;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .master-hero h1 { font-size: 32px; line-height: 1.2; margin-bottom: 8px; }
+  .master-hero p.bio { font-size: 15.5px; color: #E2E8F0; max-width: 720px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  button.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  button.btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-light { background: #fff; color: var(--navy); }
+  .btn-outline { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+
+  /* Two-Project Selector Cards */
+  .project-switcher {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .proj-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .proj-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+  .proj-card.active-krishi {
+    border-color: var(--emerald);
+    background: linear-gradient(to bottom right, #FFFFFF, var(--mint));
+    box-shadow: 0 8px 22px rgba(45, 106, 79, 0.14);
+  }
+  .proj-card.active-fintech {
+    border-color: var(--purple);
+    background: linear-gradient(to bottom right, #FFFFFF, var(--purple-tint));
+    box-shadow: 0 8px 22px rgba(95, 37, 159, 0.14);
+  }
+  .proj-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    width: fit-content;
+  }
+  .tag-b2c { background: var(--sage); color: var(--forest); }
+  .tag-fintech { background: var(--purple-soft); color: var(--purple-dark); }
+  .proj-card h2 { font-size: 20px; color: var(--ink); margin-bottom: 6px; }
+  .proj-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+  .proj-cta {
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .cta-krishi { color: var(--emerald); }
+  .cta-fintech { color: var(--purple); }
+
+  /* Case Study Panels */
+  .case-panel { display: none; animation: fadeIn 0.25s ease; }
+  .case-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .banner-krishi {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--emerald) 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 30px 32px;
+    margin-bottom: 24px;
+  }
+  .banner-fintech {
+    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 30px 32px;
+    margin-bottom: 24px;
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge {
+    background: rgba(255,255,255,0.16);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .banner-krishi h2, .banner-fintech h2 { font-size: 26px; line-height: 1.25; margin-bottom: 8px; }
+  .banner-krishi p, .banner-fintech p { font-size: 15px; opacity: 0.92; max-width: 860px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .kpi-card .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 600; }
+  .kpi-card .val-k { font-size: 24px; font-weight: 800; color: var(--forest); margin: 4px 0; }
+  .kpi-card .val-f { font-size: 24px; font-weight: 800; color: var(--purple-dark); margin: 4px 0; }
+  .kpi-card .sub { font-size: 13px; color: var(--muted); }
+
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+  }
+  section.card h3.sec-title {
+    font-size: 19px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .title-k { color: var(--forest); }
+  .title-f { color: var(--purple-dark); }
+  .num-k { background: var(--sage); color: var(--forest); font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+  .num-f { background: var(--purple-soft); color: var(--purple-dark); font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+
+  .callout-k {
+    background: var(--mint);
+    border-left: 4px solid var(--emerald);
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0 18px;
+    font-size: 14.5px;
+  }
+  .callout-f {
+    background: var(--purple-tint);
+    border-left: 4px solid var(--purple);
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0 18px;
+    font-size: 14.5px;
+  }
+
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+  .sub-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    background: #FCFCFD;
+  }
+  .sub-box h4 { font-size: 15.5px; margin-bottom: 10px; }
+  ul.clean, ol.clean { padding-left: 18px; font-size: 14px; color: #374151; }
+  ul.clean li, ol.clean li { margin-bottom: 7px; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn {
+    background: #F3F4F6;
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .tab-btn.active-k { background: var(--forest); color: #fff; border-color: var(--forest); }
+  .tab-btn.active-f { background: var(--purple-dark); color: #fff; border-color: var(--purple-dark); }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
+  th, td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; vertical-align: top; }
+  th { background: #F3F4F6; color: var(--ink); font-weight: 700; }
+  tr:nth-child(even) td { background: #FAFAFA; }
+
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .node {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #fff;
+  }
+  .node-k.selected, .node-k:hover { border-color: var(--emerald); background: var(--mint); }
+  .node-f.selected, .node-f:hover { border-color: var(--purple); background: var(--purple-tint); }
+  .step-k { font-size: 11px; font-weight: 800; color: var(--emerald); text-transform: uppercase; }
+  .step-f { font-size: 11px; font-weight: 800; color: var(--purple); text-transform: uppercase; }
+  .node h4 { font-size: 15px; margin: 4px 0 6px; }
+  .node p { font-size: 13px; color: var(--muted); }
+
+  .sim-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    background: #FCFCFD;
+    margin-top: 12px;
+  }
+  .sim-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .sim-controls label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    background: #fff;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .tier-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #fff;
+  }
+  .chart-wrap { max-width: 760px; margin: 16px auto 0; }
+  .pitch-box {
+    background: #111827;
+    color: #F9FAFB;
+    padding: 18px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  .script-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .copy-mini {
+    background: #E5E7EB;
+    color: #111827;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-mini:hover { background: #D1D5DB; }
+
+  @media print {
+    body { background: #fff; }
+    .actions, .tabs, .project-switcher, .copy-mini { display: none !important; }
+    .case-panel { display: block !important; margin-bottom: 32px; }
+    section.card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- MASTER HEADER -->
+  <header class="master-hero">
+    <div class="top-row">
+      <div>
+        <div class="eyebrow">Product Management Portfolio &bull; Bengaluru, India</div>
+        <h1>Harshith A R</h1>
+        <p class="bio">Associate Consultant &amp; Product Manager specializing in 0-to-1 Marketplace Trust, Fintech Risk Scoring, Hybrid ML Decisioning, and AI Governance (Anthropic AI Certified). Select a project below to explore full product strategy, system architecture, and metrics.</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-light" onclick="exportHtml()">Export Portfolio HTML</button>
+        <button class="btn btn-outline" onclick="window.print()">Print / Save All as PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TWO PROJECT SELECTOR CARDS -->
+  <div class="project-switcher">
+    <div class="proj-card active-krishi" id="card-proj1" onclick="switchProject('krishi')">
+      <div>
+        <span class="proj-tag tag-b2c">Project 01 &bull; B2C Marketplace &amp; Agri-Supply</span>
+        <h2>Krishi Spandanam</h2>
+        <p>Bridging urban organic household demand with traditional smallholder collectives via recurring baskets, pre-season sowing commitments, and batch QR traceability.</p>
+      </div>
+      <div class="proj-cta cta-krishi">
+        <span id="status-proj1">Currently Viewing Case Study</span>
+        <span>Inspect Project 01 &rarr;</span>
+      </div>
+    </div>
+
+    <div class="proj-card" id="card-proj2" onclick="switchProject('fintech')">
+      <div>
+        <span class="proj-tag tag-fintech">Project 02 &bull; Fintech Risk &amp; Hybrid ML</span>
+        <h2>Merchant Shield</h2>
+        <p>Real-time merchant onboarding risk scoring &amp; trust engine combining XGBoost, 5 domain heuristic pillars, and SHAP explainability for automated tier routing.</p>
+      </div>
+      <div class="proj-cta cta-fintech">
+        <span id="status-proj2">Click to View Case Study</span>
+        <span>Inspect Project 02 &rarr;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PROJECT 01: KRISHI SPANDANAM (B2C / AGRI-SUPPLY)          -->
+  <!-- ========================================================= -->
+  <div id="panel-krishi" class="case-panel active">
+    <div class="banner-krishi">
+      <div class="badge-row">
+        <span class="badge">Project 01 &bull; B2C Consumer &amp; Farmer Ecosystem</span>
+        <span class="badge">Two-Sided Marketplace &amp; Supply-Chain Trust</span>
+        <span class="badge">0-to-1 MVP &amp; 90-Day Pilot</span>
+      </div>
+      <h2>Krishi Spandanam: Bridging Urban Organic Demand with Traditional Smallholder Collectives</h2>
+      <p>A closed-loop farm-to-home subscription, pre-season procurement, and batch QR traceability platform designed for Organic Mandya (12,000+ farmers, 23+ retail stores).</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="label">Pilot Scope (90 Days)</div>
+        <div class="val-k">50 Farmers</div>
+        <div class="sub">Across 5 Mandya village clubs (2–5 acre plots)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Urban Demand Cohort</div>
+        <div class="val-k">200 Homes</div>
+        <div class="sub">JP Nagar &amp; Jayanagar (Bengaluru) &bull; 15 Core SKUs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Reliability Guardrails</div>
+        <div class="val-k">&ge; 90% Fill</div>
+        <div class="sub">&lt; 5% post-harvest rejection &bull; &ge; 95% on-time UPI</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Retention Target</div>
+        <div class="val-k">&ge; 70% Repeat</div>
+        <div class="sub">Monthly subscription basket &amp; Origin Club renewal</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h3 class="sec-title title-k"><span class="num-k">01</span> Why I Built This &amp; My PM Approach</h3>
+      <div class="callout-k">
+        <strong>Product Perspective (Harshith A R):</strong> Drawing on my background in risk analytics and operational platforms, I approached Organic Mandya not as a simple e-commerce UI redesign, but as a <strong>two-sided trust and risk-allocation problem</strong>. Scaling urban subscriptions before fixing farm-gate procurement predictability and quality verification causes stockouts that erode retention.
+      </div>
+      <p style="font-size:14.5px; color:#374151;">Organic Mandya operates a hybrid cooperative-plus-retail model supported by Zero Budget Natural Farming (ZBNF) and the <em>Origin Club</em> membership. <strong>Krishi Spandanam</strong> connects recurring urban household baskets directly to pre-season sowing commitments across village farmer clubs.</p>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-k"><span class="num-k">02</span> Competitive Positioning Matrix</h3>
+      <div class="callout-k">
+        <strong>Strategic Wedge:</strong> Compete on <em>verified farm-level provenance + predictable wholesale Origin Club value</em> rather than burning capital on 10-minute dark-store delivery wars.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Organic Mandya (Krishi Spandanam)</th>
+            <th>Quick-Commerce (Zepto / Blinkit / BigBasket)</th>
+            <th>Organic Brands (24 Mantra / Organic India)</th>
+            <th>Specialty Farm Model (Akshayakalpa)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Core Strength</strong></td>
+            <td>Cooperative farm link + batch QR trust + subscription value</td>
+            <td>10–30 min urban speed &amp; wide everyday SKU availability</td>
+            <td>Packaged staples &amp; national brand recall</td>
+            <td>Farm-to-home quality &amp; direct farmer model</td>
+          </tr>
+          <tr>
+            <td><strong>Primary Gap</strong></td>
+            <td>Seasonal stockouts, basket completeness &amp; renewal value</td>
+            <td>Limited farm-specific transparency for smallholders</td>
+            <td>Weak end-to-end subscription basket lock-in</td>
+            <td>Narrower category focus vs. full grocery basket</td>
+          </tr>
+          <tr>
+            <td><strong>Target Wedge</strong></td>
+            <td>Recurring family baskets + Origin Club savings guarantee</td>
+            <td>Urgent/ad-hoc top-ups &amp; broad convenience</td>
+            <td>Shelf-stable packaged pantry items</td>
+            <td>High-trust daily/weekly dairy &amp; farm essentials</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-k"><span class="num-k">03</span> Dual-Sided Personas &amp; Core Friction</h3>
+      <div class="tabs">
+        <button class="tab-btn active-k" onclick="showKrishiPersona('both', this)">Side-by-Side View</button>
+        <button class="tab-btn" onclick="showKrishiPersona('farmer', this)">Mandya Farmer Focus</button>
+        <button class="tab-btn" onclick="showKrishiPersona('consumer', this)">Urban Consumer Focus</button>
+      </div>
+      <div class="two-col">
+        <div class="sub-box" id="k-box-farmer">
+          <h4 style="color:var(--forest);">Supply Side: 2–5 Acre Mandya Smallholder Farmer</h4>
+          <ul class="clean">
+            <li><strong>Profile:</strong> Cultivates vegetables, millets, pulses, and seasonal crops in Mandya district; exposed to middlemen and mandi price volatility.</li>
+            <li><strong>#1 Fear (Income &amp; Transition Risk):</strong> Higher organic effort and Year 1–2 soil transition yield dips without guaranteed buyer off-take or transparent payment timelines.</li>
+            <li><strong>Post-Harvest Rejection Risk:</strong> Fear of produce failing residue or quality checks at the collection gate <em>after</em> sinking time and money, leaving no backup buyer.</li>
+          </ul>
+        </div>
+        <div class="sub-box" id="k-box-consumer">
+          <h4 style="color:var(--forest);">Demand Side: 30–42 Yr Urban Household Buyer</h4>
+          <ul class="clean">
+            <li><strong>Profile:</strong> Working professional or young parent in Bengaluru, Mysuru, or Hyderabad managing weekly/monthly groceries for a 2–4 member family.</li>
+            <li><strong>Acquisition Barrier (First Purchase):</strong> Greenwashing skepticism—lack of visibility into actual farm origin, harvest date, and cultivation practices.</li>
+            <li><strong>Retention Barrier (Renewal Friction):</strong> Origin Club members churn if stockouts force them back to quick-commerce apps, eroding membership savings.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-k"><span class="num-k">04</span> System Architecture &amp; Trust-to-Demand Flywheel</h3>
+      <div class="callout-k">
+        <strong>Core Problem Statement:</strong> Lack of a connected demand-to-procurement system that gives urban consumers verified products and consistent availability while giving Mandya farmers predictable demand, fair prices, and reliable market access.
+      </div>
+      <div class="flow-grid">
+        <div class="node node-k selected" onclick="selectKrishiNode(this, '1. Urban Demand Lock-In: Customisable monthly baskets + Origin Club membership with a live Member Savings Tracker (unused fee rolls over as credit) and pre-delivery swap options.')">
+          <div class="step-k">Stage 01 &bull; Consumer App</div>
+          <h4>Origin Club &amp; Baskets</h4>
+          <p>Recurring monthly grocery commitments lock in baseline SKU demand.</p>
+        </div>
+        <div class="node node-k" onclick="selectKrishiNode(this, '2. Sell-Before-You-Grow Planning: Subscription forecasts translate into pre-season crop commitments across 5 Mandya clubs, including a Transition-Grade tier for Year 1–2 farmers.')">
+          <div class="step-k">Stage 02 &bull; Co-op Engine</div>
+          <h4>Pre-Season Sowing</h4>
+          <p>Farmers see guaranteed quantities, benchmarked floor prices, and payout dates.</p>
+        </div>
+        <div class="node node-k" onclick="selectKrishiNode(this, '3. Pre-Harvest Quality Shield: Field inspections before harvest catch residue/pest issues early, paired with digital weighment and secondary B2B routing for off-grade produce.')">
+          <div class="step-k">Stage 03 &bull; Collection Gate</div>
+          <h4>Quality &amp; Weighment</h4>
+          <p>Club leads record batch weights offline-first and trigger direct UPI payouts.</p>
+        </div>
+        <div class="node node-k" onclick="selectKrishiNode(this, '4. Batch QR Verification: Every delivered pack carries a batch QR code linking to the exact Mandya farmer cluster, harvest date, and verification records—fueling renewals.')">
+          <div class="step-k">Stage 04 &bull; Doorstep Trust</div>
+          <h4>Batch QR Traceability</h4>
+          <p>Verifiable farm proof increases repeat orders and Origin Club renewals.</p>
+        </div>
+      </div>
+      <div class="callout-k" id="k-arch-detail" style="margin-top:16px; margin-bottom:0;">
+        <strong>1. Urban Demand Lock-In:</strong> Customisable monthly baskets + Origin Club membership with a live Member Savings Tracker (unused fee rolls over as credit) and pre-delivery swap options.
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-k"><span class="num-k">05</span> End-to-End Journeys &amp; MVP Trade-Offs (v1 vs. v2)</h3>
+      <div class="two-col" style="margin-bottom:18px;">
+        <div class="sub-box">
+          <h4 style="color:var(--forest);">Consumer 6-Step Journey</h4>
+          <ol class="clean" style="padding-left:20px;">
+            <li>Discover Organic Mandya via store, apartment event, or referral.</li>
+            <li>Customise monthly basket &amp; purchase Origin Club membership.</li>
+            <li>Receive doorstep delivery (with pre-delivery swap option if short).</li>
+            <li>Scan batch QR code to verify Mandya cluster &amp; harvest date.</li>
+            <li>Track live Origin Club savings &amp; adjust next month's basket.</li>
+            <li>Renew annual membership backed by verified savings summary.</li>
+          </ol>
+        </div>
+        <div class="sub-box">
+          <h4 style="color:var(--forest);">Farmer &amp; Club Lead 6-Step Journey</h4>
+          <ol class="clean" style="padding-left:20px;">
+            <li>Register 2–5 acre plot with village collective via Club Lead.</li>
+            <li>Receive Kannada WhatsApp/app pre-season sowing commitment.</li>
+            <li>Follow organic guidelines with pre-harvest field inspections.</li>
+            <li>Complete digital weighment &amp; grading at collection centre.</li>
+            <li>Receive direct, zero-middleman UPI bank payout.</li>
+            <li>Review earnings ledger &amp; lock next seasonal crop plan.</li>
+          </ol>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Release Scope</th>
+            <th>PM Prioritization Rationale</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Customisable Monthly Basket &amp; Origin Club</strong></td>
+            <td><strong>v1 (Days 1–90)</strong></td>
+            <td>Validates repeat purchasing, average basket size, and membership conversion.</td>
+          </tr>
+          <tr>
+            <td><strong>Batch-Level QR Traceability</strong></td>
+            <td><strong>v1 (Days 1–90)</strong></td>
+            <td>Directly solves urban greenwashing skepticism without heavy hardware cost.</td>
+          </tr>
+          <tr>
+            <td><strong>Farmer Onboarding &amp; Sowing Commitments</strong></td>
+            <td><strong>v1 (Days 1–90)</strong></td>
+            <td>Tests whether upfront demand visibility increases smallholder participation.</td>
+          </tr>
+          <tr>
+            <td><strong>Quality Checks, Digital Weighment &amp; UPI Tracking</strong></td>
+            <td><strong>v1 (Days 1–90)</strong></td>
+            <td>Eliminates collection-gate disputes and builds instant payment trust.</td>
+          </tr>
+          <tr>
+            <td><strong>AI Demand Forecasting &amp; Dynamic Crop Planning</strong></td>
+            <td><em>Deferred to v2</em></td>
+            <td>Requires clean historical subscription and procurement data before training models.</td>
+          </tr>
+          <tr>
+            <td><strong>Advanced Multi-Tier Loyalty Ecosystem</strong></td>
+            <td><em>Deferred to v2</em></td>
+            <td>Must prove core fill rate (&ge;90%) and organic retention before complex gamification.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-k"><span class="num-k">06</span> North Star Metric &amp; 90-Day Pilot Benchmarks</h3>
+      <div class="callout-k">
+        <strong>North Star Metric:</strong> <em>Monthly Fulfilled Subscription Basket Value from Verified Farmer Clusters</em> — aligns urban retention directly with verified smallholder procurement.<br>
+        <strong>Guardrails:</strong> Gross Margin per Basket (above minimum profitability floor) &amp; Order Fill Rate (&ge; 90%).
+      </div>
+      <div class="chart-wrap">
+        <canvas id="pilotChart" height="145"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-k"><span class="num-k">07</span> Risk Matrix &amp; Hyper-Local GTM Launch</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Risk Category</th>
+            <th>Failure Mode</th>
+            <th>Product &amp; Operational Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Supply &amp; Weather</strong></td>
+            <td>Unseasonal rain or pest damage reduces crop yield.</td>
+            <td>Source across 5 clubs, stagger sowing schedules, and trigger pre-delivery consumer swaps.</td>
+          </tr>
+          <tr>
+            <td><strong>Farmer Side-Selling</strong></td>
+            <td>Mandi prices spike above locked procurement rates.</td>
+            <td>Benchmarked floor-plus-upside pricing formula, instant UPI payouts, and assured off-take.</td>
+          </tr>
+          <tr>
+            <td><strong>Consumer Adoption</strong></td>
+            <td>Skepticism over authenticity or stockout frustration.</td>
+            <td>Batch QR farm records, pre-harvest quality checks, and reliable delivery windows.</td>
+          </tr>
+          <tr>
+            <td><strong>Unit Economics</strong></td>
+            <td>Packaging, logistics, and Origin Club discounts erode margin.</td>
+            <td>Minimum basket thresholds, apartment cluster drop-offs, and middleman removal.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="two-col" style="margin-top:18px;">
+        <div class="sub-box">
+          <h4 style="color:var(--forest);">Rural GTM (First 50 Farmers)</h4>
+          <ul class="clean">
+            <li>Village-level collective meetings led by trusted Club Leads.</li>
+            <li>Farmer-to-farmer referral incentives &amp; assisted Kannada onboarding.</li>
+            <li>Transparent payout ledgers from early pilot participants.</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4 style="color:var(--forest);">Urban GTM (First 200 Households)</h4>
+          <ul class="clean">
+            <li>JP Nagar &amp; Jayanagar apartment sampling activations with live QR demos.</li>
+            <li>In-store conversion of existing Organic Mandya walk-in shoppers.</li>
+            <li>Neighbourhood WhatsApp harvest updates &amp; neighbour referral credits.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="script-header">
+        <h3 class="sec-title title-k" style="margin-bottom:0;"><span class="num-k">08</span> Walkthrough Script</h3>
+        <button class="copy-mini" onclick="copyText('pitch-krishi')">Copy Script</button>
+      </div>
+      <div class="pitch-box" id="pitch-krishi">
+        "I built a two-sided B2C product case study for Organic Mandya called Krishi Spandanam, designed to solve a core supply-demand disconnect. Urban Bengaluru buyers want organic food but hesitate to shift their full monthly basket—or renew Origin Club—due to greenwashing skepticism and stockouts. Meanwhile, 2–5 acre Mandya farmers fear joining collectives due to uncertain procurement volumes, transition yield dips, and post-harvest rejection risk. Krishi Spandanam closes this loop with customizable monthly baskets and batch QR traceability on the consumer side, paired with pre-season sowing commitments, pre-harvest quality checks, and direct UPI payouts on the farmer side—validated via a 90-day pilot across 200 JP Nagar/Jayanagar households and 5 Mandya farmer clubs."
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PROJECT 02: MERCHANT SHIELD (FINTECH RISK & ML ENGINE)    -->
+  <!-- ========================================================= -->
+  <div id="panel-fintech" class="case-panel">
+    <div class="banner-fintech">
+      <div class="badge-row">
+        <span class="badge">Project 02 &bull; Fintech AI &amp; Risk Product Case Study</span>
+        <span class="badge">Merchant Onboarding &amp; Fraud Prevention</span>
+        <span class="badge">Hybrid ML (XGBoost) + Heuristic Engine</span>
+      </div>
+      <h2>Merchant Shield: Real-Time Risk Scoring &amp; Onboarding Trust Engine</h2>
+      <p>A conceptual case study designing a hybrid machine learning and 5-pillar heuristic decisioning engine for a digital payments platform—evaluating merchant fraud risk at onboarding to balance instant activation for genuine businesses with targeted manual review for high-risk applicants.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="label">Core ML Architecture</div>
+        <div class="val-f">XGBoost</div>
+        <div class="sub">Benchmarked against Random Forest; tuned via <code>scale_pos_weight</code></div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Risk Signal Pillars</div>
+        <div class="val-f">5 Signals</div>
+        <div class="sub">Website, Identity, Network/Cluster, Traffic &amp; MCC Risk</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Decision Routing</div>
+        <div class="val-f">3 Risk Tiers</div>
+        <div class="sub">Low (Auto-Approve), Medium (Step-Up), High (Manual Review)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Model Explainability</div>
+        <div class="val-f">SHAP Values</div>
+        <div class="sub">Auditable reason codes for compliance &amp; ops investigators</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h3 class="sec-title title-f"><span class="num-f">01</span> Case Study Context &amp; My PM Approach</h3>
+      <div class="callout-f">
+        <strong>Product Perspective (Harshith A R):</strong> Merchant onboarding in digital payments is a classic <strong>two-sided precision-vs.-friction trade-off</strong>. Over-blocking creates onboarding drop-offs and SLA bottlenecks for genuine SMEs; under-blocking lets synthetic or shell merchants slip through into chargeback and compliance exposure. Combining a calibrated XGBoost score with 5 domain heuristic pillars and SHAP explainability turns a black-box classifier into an auditable operational workflow.
+      </div>
+      <p style="font-size:14.5px; color:#374151;">Across high-volume digital payment platforms, onboarding thousands of merchants across diverse business categories requires evaluating legitimacy before enabling payment acceptance. This case study outlines an end-to-end decisioning framework that combines ML probability outputs with deterministic website, identity, network-linkage, web-traffic, and MCC signals into a single unified risk score that routes applicants into Low, Medium, or High risk queues.</p>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-f"><span class="num-f">02</span> Strategic Positioning: Why Hybrid ML + Heuristics Wins</h3>
+      <div class="callout-f">
+        <strong>Product Decision Wedge:</strong> Pure rules engines miss subtle non-linear fraud rings, while standalone ML models struggle with severe class imbalance and auditor trust. Fusing <strong>XGBoost + 5 Heuristic Pillars + SHAP</strong> solves both accuracy and operational explainability.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Evaluation Dimension</th>
+            <th>Merchant Shield (Hybrid XGBoost + Heuristics)</th>
+            <th>Static Rule-Only KYC/KYB Checks</th>
+            <th>Black-Box Deep Learning Classifier</th>
+            <th>100% Manual Ops Review</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fraud Detection &amp; Edge Cases</strong></td>
+            <td>Captures non-linear patterns + explicit zero-day red flags (e.g., fresh domain + no GST + free webmail)</td>
+            <td>Brittle thresholds; easily gamed by sophisticated fraud rings</td>
+            <td>Strong pattern recall but hard to patch emerging heuristic loopholes quickly</td>
+            <td>High human judgment, but inconsistent across reviewers</td>
+          </tr>
+          <tr>
+            <td><strong>Genuine Merchant Speed</strong></td>
+            <td>Instant auto-approval for Low-Risk merchants</td>
+            <td>Fast, but high false-positive friction on thin-file SMEs</td>
+            <td>Fast, but lacks granular step-up routing</td>
+            <td>Slow turnaround; severe onboarding drop-off</td>
+          </tr>
+          <tr>
+            <td><strong>Ops &amp; Compliance Auditability</strong></td>
+            <td><strong>SHAP feature attributions</strong> + triggered heuristic flags explain every High-Risk hold</td>
+            <td>Clear rule logs, but high alert fatigue</td>
+            <td>Opaque scores; investigators lack clear starting evidence</td>
+            <td>Manual notes only; hard to scale or benchmark</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-f"><span class="num-f">03</span> Multi-Stakeholder Personas &amp; Core Friction</h3>
+      <div class="tabs">
+        <button class="tab-btn active-f" onclick="showFintechPersona('all', this)">All Stakeholders</button>
+        <button class="tab-btn" onclick="showFintechPersona('merchant', this)">Genuine Merchant</button>
+        <button class="tab-btn" onclick="showFintechPersona('ops', this)">Risk Ops Investigator</button>
+        <button class="tab-btn" onclick="showFintechPersona('compliance', this)">Risk &amp; Compliance Lead</button>
+      </div>
+      <div class="two-col">
+        <div class="sub-box" id="f-box-merchant">
+          <h4 style="color:var(--purple-dark);">Genuine SME / Online Merchant</h4>
+          <ul class="clean">
+            <li><strong>Goal:</strong> Complete onboarding quickly and start accepting customer payments without repetitive document back-and-forth.</li>
+            <li><strong>Core Friction:</strong> Being held in manual review queues due to thin digital history despite having valid tax/business registration and legitimate storefront operations.</li>
+            <li><strong>Solution Impact:</strong> Low-risk applicants bypass manual review completely for frictionless activation.</li>
+          </ul>
+        </div>
+        <div class="sub-box" id="f-box-ops">
+          <h4 style="color:var(--purple-dark);">Risk Operations Investigator</h4>
+          <ul class="clean">
+            <li><strong>Goal:</strong> Investigate high-risk escalations rapidly and make accurate approve/reject decisions within SLA.</li>
+            <li><strong>Core Friction:</strong> Alert fatigue from noisy alerts and wasting 15–20 minutes per ticket manually checking websites, domain traffic, and linked accounts.</li>
+            <li><strong>Solution Impact:</strong> Receives only High-Risk cases pre-packaged with SHAP drivers and linked entity clusters.</li>
+          </ul>
+        </div>
+        <div class="sub-box" id="f-box-compliance">
+          <h4 style="color:var(--purple-dark);">Platform Risk &amp; Compliance Lead</h4>
+          <ul class="clean">
+            <li><strong>Goal:</strong> Prevent prohibited MCCs (adult, illegal gaming/crypto), shell entities, and repeat banned actors from entering the network.</li>
+            <li><strong>Core Friction:</strong> Extreme class imbalance (genuine merchants vastly outnumber fraudsters) causing standard models to under-penalize false negatives.</li>
+            <li><strong>Solution Impact:</strong> Cost-sensitive XGBoost tuning (<code>scale_pos_weight</code>) plus network graph linkage blocks repeat offenders.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-f"><span class="num-f">04</span> 5-Pillar Risk Architecture &amp; Unified Scoring Engine</h3>
+      <div class="callout-f">
+        <strong>System Architecture:</strong> At onboarding submission, an ML probability score is combined with <strong>5 structured heuristic signal pillars</strong> into a unified risk score that routes the merchant to <em>Low Risk</em> (Auto-Approve), <em>Medium Risk</em> (Automated Step-Up / Monitoring), or <em>High Risk</em> (Manual Investigation). Click each pillar below to inspect exact signals:
+      </div>
+      <div class="flow-grid">
+        <div class="node node-f selected" onclick="selectFintechNode(this, '1. Website & Policy Integrity Signals: Automated crawler checks for mandatory trust pages (About Us, Contact Us, Privacy Policy, Refund Policy, Shipping Policy), verified legal entity name, pricing transparency, social media links, malicious URL reputation, negative keywords, and adult/prohibited content—catching copy-paste shell sites immediately.')">
+          <div class="step-f">Pillar 01 &bull; Digital Storefront</div>
+          <h4>Website Signals</h4>
+          <p>Policies, legal name, URL safety &amp; prohibited content checks.</p>
+        </div>
+        <div class="node node-f" onclick="selectFintechNode(this, '2. Identity & KYB Heuristics: Cross-checks tax/identity credentials (GST, PAN) against contact domain authenticity—flagging high-risk combinations such as missing GST/PAN paired with personal webmail domains (Gmail, Outlook, Yahoo) instead of a corporate domain.')">
+          <div class="step-f">Pillar 02 &bull; Entity Verification</div>
+          <h4>Identity Heuristics</h4>
+          <p>GST/PAN presence vs. personal email vs. corporate domain.</p>
+        </div>
+        <div class="node node-f" onclick="selectFintechNode(this, '3. Cluster & Network Linkage: Graph/entity-resolution checks whether the applicant shares a phone number, device fingerprint, bank account, physical address, or website infrastructure with previously banned or fraudulent merchants.')">
+          <div class="step-f">Pillar 03 &bull; Graph Risk</div>
+          <h4>Cluster &amp; Network</h4>
+          <p>Shared phone, device, bank account, address &amp; banned links.</p>
+        </div>
+        <div class="node node-f" onclick="selectFintechNode(this, '4. Internet Presence & Web Traffic: Evaluates real customer footprint—DAU, trust score, and traffic acquisition mix. A brand-new website with zero organic/referral traffic or 100% direct bot-like hits flags a freshly spun-up shell merchant.')">
+          <div class="step-f">Pillar 04 &bull; Footfall Proof</div>
+          <h4>Internet Presence</h4>
+          <p>DAU, domain age, trust score &amp; organic vs. direct traffic.</p>
+        </div>
+        <div class="node node-f" onclick="selectFintechNode(this, '5. Merchant Category Code (MCC) Risk: Evaluates inherent business-model risk across high-scrutiny verticals such as gaming, crypto, and adult content—adjusting scrutiny thresholds dynamically based on regulatory and chargeback exposure.')">
+          <div class="step-f">Pillar 05 &bull; Vertical Exposure</div>
+          <h4>Category (MCC) Risk</h4>
+          <p>High-risk vertical weighting (gaming, crypto, adult, etc.).</p>
+        </div>
+      </div>
+      <div class="callout-f" id="f-arch-detail" style="margin-top:16px; margin-bottom:0;">
+        <strong>1. Website &amp; Policy Integrity Signals:</strong> Automated crawler checks for mandatory trust pages (About Us, Contact Us, Privacy Policy, Refund Policy, Shipping Policy), verified legal entity name, pricing transparency, social media links, malicious URL reputation, negative keywords, and adult/prohibited content—catching copy-paste shell sites immediately.
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-f"><span class="num-f">05</span> Interactive Risk Score &amp; Routing Simulator</h3>
+      <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">Toggle illustrative onboarding risk signals below to preview how the unified scoring engine combines ML probability with heuristic weights to route merchants:</p>
+      <div class="sim-box">
+        <div class="sim-controls">
+          <label><input type="checkbox" id="sig-web" onchange="runSim()"> Copy-paste website missing Refund/Privacy policies (+22 pts)</label>
+          <label><input type="checkbox" id="sig-id" onchange="runSim()"> No GST/PAN provided + Personal Gmail/Yahoo ID (+25 pts)</label>
+          <label><input type="checkbox" id="sig-net" onchange="runSim()"> Linked device / bank account to banned merchant (+35 pts)</label>
+          <label><input type="checkbox" id="sig-traf" onchange="runSim()"> Brand-new domain with zero organic DAU/traffic (+15 pts)</label>
+          <label><input type="checkbox" id="sig-mcc" onchange="runSim()"> High-risk MCC vertical (Gaming / Crypto / Adult) (+18 pts)</label>
+          <label><input type="checkbox" id="sig-ml" checked onchange="runSim()"> Base XGBoost ML Risk Score (Baseline: 12 pts)</label>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:10px; border-top:1px solid var(--border);">
+          <div>
+            <strong>Unified Risk Score:</strong> <span id="sim-score" style="font-size:20px; font-weight:800; color:var(--purple-dark);">12 / 100</span>
+            <div id="sim-action" style="font-size:13.5px; color:var(--muted); margin-top:2px;">Routing: Instant Auto-Approval — Zero manual investigation required.</div>
+          </div>
+          <span id="sim-badge" class="tier-pill" style="background:#059669;">LOW RISK &bull; AUTO-APPROVE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-f"><span class="num-f">06</span> ML Modeling Decisions, Class Imbalance &amp; SHAP Explainability</h3>
+      <div class="two-col" style="margin-bottom:18px;">
+        <div class="sub-box">
+          <h4 style="color:var(--purple-dark);">Why XGBoost Beat Random Forest</h4>
+          <ul class="clean">
+            <li><strong>Sequential Error Correction:</strong> Gradient boosted trees iteratively focus on hard-to-classify borderline shell merchants that bagging ensembles (Random Forest) tend to smooth over.</li>
+            <li><strong>Handling Sparse/Missing Signals:</strong> Natively handles merchants without websites or partial KYB fields without brittle imputation distortion.</li>
+            <li><strong>Low-Latency Inference:</strong> Fast scoring suited for synchronous onboarding checks.</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4 style="color:var(--purple-dark);">Solving Severe Class Imbalance</h4>
+          <ul class="clean">
+            <li><strong>The Problem:</strong> Fraudulent onboarding attempts represent a tiny fraction of total merchant signups, causing standard loss functions to favor majority-class accuracy.</li>
+            <li><strong>Cost-Sensitive Penalty (<code>scale_pos_weight</code>):</strong> Configured XGBoost's positive class weight parameter so misclassifying a fraudulent merchant incurs a higher training penalty—boosting fraud recall while preserving precision via heuristic fusion.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout-f" style="margin-bottom:0;">
+        <strong>SHAP Explainability in Ops Workflows:</strong> Every High-Risk prediction outputs local <strong>SHAP (SHapley Additive exPlanations)</strong> feature contributions alongside triggered heuristic rules—showing investigators <em>why</em> a merchant was flagged (e.g., <code>+0.34 shared_bank_cluster</code>, <code>+0.21 missing_refund_policy</code>, <code>+0.18 no_gst_personal_email</code>) to cut investigation time and satisfy compliance audits.
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-f"><span class="num-f">07</span> North Star Metric, Guardrails &amp; Trade-Off Analysis</h3>
+      <div class="callout-f">
+        <strong>North Star Metric:</strong> <em>Net Safe Merchant Activation Rate</em> — percentage of legitimate merchants onboarded within target SLA without post-onboarding fraud, chargeback, or compliance violations.<br>
+        <strong>Core Guardrails:</strong> Fraud Catch Rate (Recall on confirmed bad merchants), False Positive Escalation Rate (genuine SMEs sent to manual queue), and Investigator SLA Turnaround Time.
+      </div>
+      <div class="chart-wrap">
+        <canvas id="riskChart" height="145"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="sec-title title-f"><span class="num-f">08</span> Risk Matrix, Phased Rollout &amp; Walkthrough Script</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Operational Risk</th>
+            <th>Failure Mode</th>
+            <th>Product &amp; ML Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Thin-File SME False Positives</strong></td>
+            <td>Legitimate offline/new micro-merchants lack websites or web traffic and get over-penalized.</td>
+            <td>Segment scoring thresholds by merchant tier/channel; route borderline cases to Medium-Risk step-up verification rather than outright rejection.</td>
+          </tr>
+          <tr>
+            <td><strong>Adversarial Template Evasion</strong></td>
+            <td>Fraudsters copy generic privacy/refund pages to bypass basic keyword presence checks.</td>
+            <td>Combine website signals with network cluster linkage, domain age/traffic verification, and entity consistency checks.</td>
+          </tr>
+          <tr>
+            <td><strong>Ops Queue Saturation</strong></td>
+            <td>Threshold drift floods manual investigators with Medium/High alerts.</td>
+            <td>Shadow-mode threshold calibration before rollout, dynamic queue caps, and SHAP-prioritized case summaries.</td>
+          </tr>
+          <tr>
+            <td><strong>Concept &amp; Feature Drift</strong></td>
+            <td>New fraud rings rotate phone/device patterns or emerging risky business categories.</td>
+            <td>Periodic retraining pipelines, precision/recall drift monitoring, and rapid heuristic rule hotfixes.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="two-col" style="margin-top:18px;">
+        <div class="sub-box">
+          <h4 style="color:var(--purple-dark);">Phased Rollout Blueprint</h4>
+          <ul class="clean">
+            <li><strong>Phase 1 (Shadow Mode):</strong> Run XGBoost + 5-pillar scoring silently alongside baseline checks to calibrate Low/Medium/High cutoffs and measure queue volume.</li>
+            <li><strong>Phase 2 (Investigator Copilot):</strong> Surface SHAP explanations and heuristic flags to Risk Ops on existing escalations to validate SLA reduction.</li>
+            <li><strong>Phase 3 (Automated Gating):</strong> Enable instant auto-approval for Low Risk and automated step-up/manual hold for Medium/High Risk with kill-switch rollback.</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <div class="script-header">
+            <h4 style="color:var(--purple-dark); margin-bottom:0;">Walkthrough Script</h4>
+            <button class="copy-mini" onclick="copyText('pitch-fintech')">Copy Script</button>
+          </div>
+          <div class="pitch-box" id="pitch-fintech" style="margin-top:0;">
+            "This fintech case study designs a merchant onboarding risk-scoring engine built to stop fraudulent or non-compliant merchants before activation without slowing down genuine businesses. Because fraudulent signups are heavily outnumbered by legitimate merchants, the system pairs an XGBoost classifier—selected over Random Forest and tuned using scale_pos_weight to penalize missed fraud—with five domain heuristic pillars: website policy integrity, tax/identity and email domain signals, device/bank network linkage, web traffic presence, and MCC category risk. The unified score routes applicants into Low, Medium, or High risk tiers, and uses SHAP explainability so Risk Operations investigators immediately see the exact drivers behind every high-risk escalation."
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<script>
+  let riskChartRendered = false;
+
+  function switchProject(proj) {
+    const p1 = document.getElementById('panel-krishi');
+    const p2 = document.getElementById('panel-fintech');
+    const c1 = document.getElementById('card-proj1');
+    const c2 = document.getElementById('card-proj2');
+    const s1 = document.getElementById('status-proj1');
+    const s2 = document.getElementById('status-proj2');
+
+    if (proj === 'krishi') {
+      p1.classList.add('active');
+      p2.classList.remove('active');
+      c1.classList.add('active-krishi');
+      c2.classList.remove('active-fintech');
+      s1.innerText = 'Currently Viewing Case Study';
+      s2.innerText = 'Click to View Case Study';
+    } else {
+      p2.classList.add('active');
+      p1.classList.remove('active');
+      c2.classList.add('active-fintech');
+      c1.classList.remove('active-krishi');
+      s2.innerText = 'Currently Viewing Case Study';
+      s1.innerText = 'Click to View Case Study';
+      if (!riskChartRendered) {
+        renderRiskChart();
+        riskChartRendered = true;
+      }
+    }
+  }
+
+  /* Project 01 Helpers */
+  function showKrishiPersona(mode, btn) {
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-k'));
+    btn.classList.add('active-k');
+    document.getElementById('k-box-farmer').style.display = (mode === 'both' || mode === 'farmer') ? 'block' : 'none';
+    document.getElementById('k-box-consumer').style.display = (mode === 'both' || mode === 'consumer') ? 'block' : 'none';
+  }
+
+  function selectKrishiNode(el, text) {
+    el.parentElement.querySelectorAll('.node').forEach(n => n.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('k-arch-detail').innerHTML = '<strong>Selected Architecture Layer:</strong> ' + text;
+  }
+
+  /* Project 02 Helpers */
+  function showFintechPersona(mode, btn) {
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-f'));
+    btn.classList.add('active-f');
+    document.getElementById('f-box-merchant').style.display = (mode === 'all' || mode === 'merchant') ? 'block' : 'none';
+    document.getElementById('f-box-ops').style.display = (mode === 'all' || mode === 'ops') ? 'block' : 'none';
+    document.getElementById('f-box-compliance').style.display = (mode === 'all' || mode === 'compliance') ? 'block' : 'none';
+  }
+
+  function selectFintechNode(el, text) {
+    el.parentElement.querySelectorAll('.node').forEach(n => n.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('f-arch-detail').innerHTML = '<strong>Selected Risk Pillar:</strong> ' + text;
+  }
+
+  function runSim() {
+    let score = 0;
+    if (document.getElementById('sig-ml').checked) score += 12;
+    if (document.getElementById('sig-web').checked) score += 22;
+    if (document.getElementById('sig-id').checked) score += 25;
+    if (document.getElementById('sig-net').checked) score += 35;
+    if (document.getElementById('sig-traf').checked) score += 15;
+    if (document.getElementById('sig-mcc').checked) score += 18;
+    score = Math.min(score, 100);
+
+    document.getElementById('sim-score').innerText = score + ' / 100';
+    const badge = document.getElementById('sim-badge');
+    const action = document.getElementById('sim-action');
+
+    if (score < 35) {
+      badge.style.background = '#059669';
+      badge.innerText = 'LOW RISK • AUTO-APPROVE';
+      action.innerText = 'Routing: Instant Auto-Approval — Zero manual investigation required.';
+    } else if (score < 65) {
+      badge.style.background = '#D97706';
+      badge.innerText = 'MEDIUM RISK • STEP-UP / MONITOR';
+      action.innerText = 'Routing: Automated document/domain verification & velocity monitoring.';
+    } else {
+      badge.style.background = '#DC2626';
+      badge.innerText = 'HIGH RISK • MANUAL INVESTIGATION';
+      action.innerText = 'Routing: Held from activation; routed to Risk Ops with SHAP & heuristic reason codes.';
+    }
+  }
+
+  function copyText(id) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => alert('Walkthrough script copied to clipboard!'));
+  }
+
+  function exportHtml() {
+    const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'harshith_pm_portfolio_unified.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  /* Render Krishi Spandanam Chart on Load */
+  new Chart(document.getElementById('pilotChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: [
+        'On-Time Farmer Payments (Min Target)',
+        'Order Fill Rate (Min Guardrail)',
+        'Household Repeat Order Rate (Min Target)',
+        'Post-Harvest Rejection Rate (Max Ceiling)'
+      ],
+      datasets: [{
+        label: '90-Day Pilot Threshold (%)',
+        data: [95, 90, 70, 5],
+        backgroundColor: ['#2D6A4F', '#2D6A4F', '#40916C', '#D97706'],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: (ctx) => ctx.parsed.x + '%' } }
+      },
+      scales: { x: { min: 0, max: 100, ticks: { callback: (v) => v + '%' } } }
+    }
+  });
+
+  /* Render Merchant Shield Chart when Project 02 opens */
+  function renderRiskChart() {
+    new Chart(document.getElementById('riskChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Website & Policy Integrity',
+          'Identity & KYB Heuristics',
+          'Network & Cluster Linkage',
+          'Internet Presence & Traffic',
+          'MCC Vertical Risk + XGBoost ML'
+        ],
+        datasets: [{
+          label: 'Max Risk Contribution Weight (Illustrative Points)',
+          data: [22, 25, 35, 15, 30],
+          backgroundColor: ['#5F259F', '#7C3AED', '#DC2626', '#D97706', '#311066'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: (ctx) => ctx.parsed.x + ' pts' } }
+        },
+        scales: { x: { min: 0, max: 40, ticks: { callback: (v) => v + ' pts' } } }
+      }
+    });
+  }
+</script>
+</body>
+</html>
